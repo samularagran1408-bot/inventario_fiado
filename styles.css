@@ -1,0 +1,297 @@
+/* Estilos generales */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Antes: degradado frío (azules oscuros). Ahora: degradado cálido (rojos/marrones). */
+  background: linear-gradient(135deg, #7f1d1d, #431407);
+  color: #7c2d12;
+}
+
+.app-container {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 16px;
+}
+
+.app-header {
+  text-align: center;
+  color: #e5e7eb;
+  margin-bottom: 20px;
+}
+
+.app-header h1 {
+  margin: 0 0 4px;
+  font-size: 1.9rem;
+}
+
+.app-header p {
+  margin: 0;
+  /* Antes: azul muy claro (frío). Ahora: tono durazno claro (cálido). */
+  color: #fed7aa;
+}
+
+.app-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 860px) {
+  .app-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: #f9fafb;
+  border-radius: 12px;
+  padding: 16px 18px 18px;
+  box-shadow: 0 14px 35px rgba(15, 23, 42, 0.28);
+  border: 1px solid #e5e7eb;
+}
+
+.card h2 {
+  margin-top: 0;
+  margin-bottom: 6px;
+  font-size: 1.3rem;
+  color: #111827;
+}
+
+.card h3 {
+  margin-top: 14px;
+  margin-bottom: 6px;
+  font-size: 1.05rem;
+  color: #111827;
+}
+
+.card-ganancia {
+  /* Antes: verde (frío). Ahora: naranja/ámbar (cálido). */
+  border-top: 3px solid #f97316;
+}
+
+.card-fiado {
+  /* Antes: azul (frío). Ahora: naranja suave (cálido). */
+  border-top: 3px solid #fb923c;
+}
+
+.ganancia-valor {
+  font-size: 2.1rem;
+  font-weight: 700;
+  /* Antes: verde (frío). Ahora: dorado/ámbar (cálido). */
+  color: #f59e0b;
+  margin-bottom: 4px;
+}
+
+.ganancia-info {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.form-inline,
+.form-grid {
+  margin-top: 10px;
+  margin-bottom: 6px;
+}
+
+.form-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 600px) {
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-grid .btn-full {
+    grid-column: 1 / -1;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.form-group label {
+  font-size: 0.82rem;
+  margin-bottom: 3px;
+  color: #4b5563;
+}
+
+.form-group input {
+  padding: 7px 9px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 0.92rem;
+  outline: none;
+  background-color: #ffffff;
+}
+
+.form-group input:focus {
+  /* Antes: borde azul (frío). Ahora: borde naranja (cálido). */
+  border-color: #f97316;
+  box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.25);
+}
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease,
+    box-shadow 0.1s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  /* Antes: botón principal azul (frío). Ahora: botón principal naranja (cálido). */
+  background-color: #f97316;
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(249, 115, 22, 0.4);
+}
+
+.btn-primary:hover {
+  background-color: #ea580c;
+  transform: translateY(-1px);
+}
+
+.btn-warning {
+  /* Antes: botón de advertencia naranja (cálido).
+     Ahora: lo pasamos a un azul (frío). */
+  background-color: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.4);
+  width: 100%;
+  margin-top: 8px;
+  margin-bottom: 6px;
+}
+
+.btn-warning:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.btn-danger {
+  /* Antes: rojo (cálido). Ahora: cian/azul verdoso (frío). */
+  background-color: #0ea5e9;
+  color: #ffffff;
+}
+
+.btn-danger:hover {
+  background-color: #0284c7;
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 1px solid #d1d5db;
+  color: #374151;
+}
+
+.btn-outline:hover {
+  background-color: #f3f4f6;
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 0.78rem;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.mensaje-error {
+  /* Antes: rojo oscuro (cálido). Ahora: azul/cian intenso (frío). */
+  color: #0ea5e9;
+  font-size: 0.8rem;
+  min-height: 1rem;
+  margin: 0 0 4px;
+}
+
+.tabla-container {
+  max-height: 260px;
+  overflow: auto;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  background-color: #ffffff;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+thead {
+  background-color: #f3f4f6;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+th,
+td {
+  padding: 7px 8px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+  font-weight: 600;
+  color: #4b5563;
+  font-size: 0.8rem;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f9fafb;
+}
+
+tbody tr:hover {
+  /* Antes: azul muy claro (frío). Ahora: tono marfil/anaranjado muy claro (cálido). */
+  background-color: #fff7ed;
+}
+
+.col-monto {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.acciones {
+  display: flex;
+  gap: 4px;
+}
+
+.acciones .btn {
+  flex: 1;
+}
+
+.app-footer {
+  margin-top: 18px;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 0.78rem;
+}
+
